@@ -1,0 +1,16 @@
+<style>
+  .blog-header { border-bottom: 1px solid #deddd6; padding: .6rem clamp(1rem, 2.5vw, 2.5rem); background: #faf9f6; }
+  .blog-header nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: clamp(.65rem, 2.6vw, 2rem); }
+  .blog-header a, .blog-header a:visited { display: inline-block; padding: .55rem .15rem; color: #202823; white-space: nowrap; }
+  .blog-header .blog-brand { font-size: 1.35rem; font-weight: 700; margin-right: .3rem; }
+  .blog-header a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
+</style>
+<header class="blog-header">
+  <nav aria-label="主导航">
+    <a class="blog-brand" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title | escape }}</a>
+    <a href="{{ '/categories/essays/' | relative_url }}"{% if page.url == '/categories/essays/' %} aria-current="page"{% endif %}>随笔</a>
+    <a href="{{ '/categories/technology/' | relative_url }}"{% if page.url == '/categories/technology/' %} aria-current="page"{% endif %}>技术</a>
+    <a href="{{ '/categories/interests/' | relative_url }}"{% if page.url == '/categories/interests/' %} aria-current="page"{% endif %}>兴趣</a>
+    <a href="{{ '/categories/site-notes/' | relative_url }}"{% if page.url == '/categories/site-notes/' %} aria-current="page"{% endif %}>站点记录</a>
+  </nav>
+</header>
