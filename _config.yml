@@ -1,0 +1,6 @@
+title: 博客
+lang: zh-CN
+theme: minima
+permalink: /posts/:slug/
+exclude:
+  - README.md
