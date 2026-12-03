@@ -4,3 +4,4 @@ theme: minima
 permalink: /posts/:slug/
 exclude:
   - README.md
+  - feed.xml # Source placeholder only; do not publish.

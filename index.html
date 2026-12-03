@@ -1,3 +1,36 @@
 ---
-layout: home
+layout: default
 ---
+<div class="home">
+  <h1 class="page-heading">文章分类</h1>
+  {% for category in site.categories %}
+    <section>
+      <h2>{{ category[0] | escape }}</h2>
+      <ul class="post-list">
+        {% for post in category[1] %}
+          <li>
+            <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+            <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+  {% assign uncategorized = site.posts | where_exp: "post", "post.categories.size == 0" %}
+  {% if uncategorized.size > 0 %}
+    <section>
+      <h2>未分类</h2>
+      <ul class="post-list">
+        {% for post in uncategorized %}
+          <li>
+            <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+            <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if site.posts.size == 0 %}
+    <p>还没有发布文章。</p>
+  {% endif %}
+</div>
