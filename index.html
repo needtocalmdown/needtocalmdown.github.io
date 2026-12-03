@@ -1,76 +1,30 @@
 ---
 layout: default
 ---
-{% assign featured = "随笔,技术,兴趣,站点记录" | split: "," %}
-{% assign descriptions = "生活与想法,技术学习与实践,爱好与探索,博客更新记录" | split: "," %}
-{% assign anchors = "essays,technology,interests,site-notes" | split: "," %}
-{% assign uncategorized = site.posts | where_exp: "post", "post.categories.size == 0" %}
 <style>
-  .category-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 0 0 2rem; padding: 0; }
-  .category-nav li { list-style: none; }
-  .category-nav a, .category-nav a:visited { display: block; padding: .85rem .7rem; border: 1px solid #d9dfe6; border-radius: 8px; background: #fff; color: #263748; }
-  .category-nav a:hover, .category-nav a:focus-visible { border-color: #406a91; background: #edf5fc; }
-  .category-nav small { display: block; margin-top: .25rem; color: #4b5662; }
-  .category-section { border-top: 1px solid #e1e5e9; padding: 1rem 0; scroll-margin-top: .8rem; }
-  .category-section:target h2 { color: #245780; }
-  @media (max-width: 560px) { .category-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .blog-hero { box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(18rem, 35vw, 25rem); padding: clamp(1.4rem, 5vw, 3.25rem); margin: 0 0 2.6rem; background: #e6ece3; border: 1px solid #dce4d8; border-radius: .65rem; color: #243a30; }
+  .blog-hero::after { content: ""; position: absolute; z-index: -1; width: 18rem; height: 18rem; right: -5rem; bottom: -8rem; border: 1px solid #a0b8a4; border-radius: 50%; box-shadow: 0 0 0 2rem #d9e5d9, 0 0 0 4rem #e0eadf; }
+  .blog-hero h1 { font-family: "Songti SC", SimSun, serif; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.18; margin: 0 0 .85rem; }
+  .blog-hero p { margin: 0; max-width: 26em; color: #3e5548; }
+  .recent-updates h2 { padding-bottom: .7rem; margin-bottom: 1.2rem; border-bottom: 1px solid #deddd6; }
 </style>
-<div class="home">
-  <h1 class="page-heading">文章分类</h1>
-  <nav aria-label="文章栏目">
-    <ul class="category-nav">
-      {% for name in featured %}
-        <li><a href="#{{ anchors[forloop.index0] }}"><strong>{{ name }}</strong><small>{{ descriptions[forloop.index0] }}</small></a></li>
-      {% endfor %}
-    </ul>
-  </nav>
-
-  {% for name in featured %}
-    {% assign posts = site.categories[name] %}
-    <section class="category-section" id="{{ anchors[forloop.index0] }}">
-      <h2>{{ name }}</h2>
-      {% if posts.size > 0 %}
-        <ul class="post-list">
-      {% for post in posts %}
-        <li>
-          <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        </li>
-      {% endfor %}
-    </ul>
-      {% else %}
-        <p class="post-meta">暂时还没有文章。</p>
-      {% endif %}
-    </section>
+<section class="blog-hero" aria-labelledby="hero-heading">
+  <div>
+    <h1 id="hero-heading">把想法写成文章</h1>
+    <p>写到完整，再放到这里。</p>
+  </div>
+</section>
+<section class="recent-updates" aria-labelledby="recent-heading">
+  <h2 id="recent-heading">近期更新</h2>
+  {% if site.posts.size > 0 %}
+<ul class="post-list">
+  {% for post in site.posts limit: 8 %}
+    <li><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    </li>
   {% endfor %}
-
-  {% for category in site.categories %}
-    {% unless featured contains category[0] %}
-      <section class="category-section">
-        <h2>{{ category[0] | escape }}</h2>
-        <ul class="post-list">
-      {% for post in category[1] %}
-        <li>
-          <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        </li>
-      {% endfor %}
-    </ul>
-      </section>
-    {% endunless %}
-  {% endfor %}
-
-  {% if uncategorized.size > 0 %}
-    <section class="category-section">
-      <h2>未分类</h2>
-      <ul class="post-list">
-      {% for post in uncategorized %}
-        <li>
-          <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        </li>
-      {% endfor %}
-    </ul>
-    </section>
+</ul>
+  {% else %}
+    <p>暂时还没有文章。</p>
   {% endif %}
-</div>
+</section>
