@@ -1,36 +1,76 @@
 ---
 layout: default
 ---
+{% assign featured = "随笔,技术,兴趣,站点记录" | split: "," %}
+{% assign descriptions = "生活与想法,技术学习与实践,爱好与探索,博客更新记录" | split: "," %}
+{% assign anchors = "essays,technology,interests,site-notes" | split: "," %}
+{% assign uncategorized = site.posts | where_exp: "post", "post.categories.size == 0" %}
+<style>
+  .category-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 0 0 2rem; padding: 0; }
+  .category-nav li { list-style: none; }
+  .category-nav a, .category-nav a:visited { display: block; padding: .85rem .7rem; border: 1px solid #d9dfe6; border-radius: 8px; background: #fff; color: #263748; }
+  .category-nav a:hover, .category-nav a:focus-visible { border-color: #406a91; background: #edf5fc; }
+  .category-nav small { display: block; margin-top: .25rem; color: #4b5662; }
+  .category-section { border-top: 1px solid #e1e5e9; padding: 1rem 0; scroll-margin-top: .8rem; }
+  .category-section:target h2 { color: #245780; }
+  @media (max-width: 560px) { .category-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
 <div class="home">
   <h1 class="page-heading">文章分类</h1>
-  {% for category in site.categories %}
-    <section>
-      <h2>{{ category[0] | escape }}</h2>
-      <ul class="post-list">
-        {% for post in category[1] %}
-          <li>
-            <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-            <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-          </li>
-        {% endfor %}
-      </ul>
+  <nav aria-label="文章栏目">
+    <ul class="category-nav">
+      {% for name in featured %}
+        <li><a href="#{{ anchors[forloop.index0] }}"><strong>{{ name }}</strong><small>{{ descriptions[forloop.index0] }}</small></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  {% for name in featured %}
+    {% assign posts = site.categories[name] %}
+    <section class="category-section" id="{{ anchors[forloop.index0] }}">
+      <h2>{{ name }}</h2>
+      {% if posts.size > 0 %}
+        <ul class="post-list">
+      {% for post in posts %}
+        <li>
+          <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        </li>
+      {% endfor %}
+    </ul>
+      {% else %}
+        <p class="post-meta">暂时还没有文章。</p>
+      {% endif %}
     </section>
   {% endfor %}
-  {% assign uncategorized = site.posts | where_exp: "post", "post.categories.size == 0" %}
+
+  {% for category in site.categories %}
+    {% unless featured contains category[0] %}
+      <section class="category-section">
+        <h2>{{ category[0] | escape }}</h2>
+        <ul class="post-list">
+      {% for post in category[1] %}
+        <li>
+          <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        </li>
+      {% endfor %}
+    </ul>
+      </section>
+    {% endunless %}
+  {% endfor %}
+
   {% if uncategorized.size > 0 %}
-    <section>
+    <section class="category-section">
       <h2>未分类</h2>
       <ul class="post-list">
-        {% for post in uncategorized %}
-          <li>
-            <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-            <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-          </li>
-        {% endfor %}
-      </ul>
+      {% for post in uncategorized %}
+        <li>
+          <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        </li>
+      {% endfor %}
+    </ul>
     </section>
-  {% endif %}
-  {% if site.posts.size == 0 %}
-    <p>还没有发布文章。</p>
   {% endif %}
 </div>
