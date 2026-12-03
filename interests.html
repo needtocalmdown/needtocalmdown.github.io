@@ -1,0 +1,21 @@
+---
+layout: default
+title: 兴趣
+permalink: /categories/interests/
+---
+{% assign posts = site.categories[page.title] %}
+<section aria-labelledby="category-heading">
+  <h1 id="category-heading">兴趣</h1>
+  <p class="post-meta">爱好与探索</p>
+  {% if posts.size > 0 %}
+<ul class="post-list">
+  {% for post in posts %}
+    <li><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    </li>
+  {% endfor %}
+</ul>
+  {% else %}
+    <p>暂时还没有文章。</p>
+  {% endif %}
+</section>
