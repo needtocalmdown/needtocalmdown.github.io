@@ -1,20 +1,20 @@
 ---
 layout: default
-title: 站点记录
-permalink: /categories/site-notes/
+title: 所有文章
+permalink: /articles/
 ---
-{% assign posts = site.categories[page.title] %}
-<section aria-labelledby="category-heading">
-  <h1 id="category-heading">站点记录</h1>
-  <p class="post-meta">博客更新记录</p>
+{% assign posts = site.posts | sort: 'date' | reverse %}
+<section aria-labelledby="article-list-heading">
+  <h1 id="article-list-heading">{{ page.title | escape }}</h1>
   {% if posts.size > 0 %}
-<ul class="post-list">
-  {% for post in posts %}
-    <li><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-    </li>
-  {% endfor %}
-</ul>
+  <ul class="post-list">
+    {% for post in posts %}
+      <li>
+        <time class="post-meta" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <h2><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      </li>
+    {% endfor %}
+  </ul>
   {% else %}
     <p>暂时还没有文章。</p>
   {% endif %}
