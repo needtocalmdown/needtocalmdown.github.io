@@ -4,17 +4,18 @@ title: 技术
 permalink: /categories/technology/
 ---
 {% assign posts = site.categories[page.title] %}
-<section aria-labelledby="category-heading">
-  <h1 id="category-heading">技术</h1>
-  <p class="post-meta">技术学习与实践</p>
+<section aria-labelledby="article-list-heading">
+  <h1 id="article-list-heading">{{ page.title | escape }}</h1>
+  <p class="post-meta">关于工作与技术的文章。</p>
   {% if posts.size > 0 %}
-<ul class="post-list">
-  {% for post in posts %}
-    <li><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-    </li>
-  {% endfor %}
-</ul>
+  <ul class="post-list">
+    {% for post in posts %}
+      <li>
+        <time class="post-meta" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <h2><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      </li>
+    {% endfor %}
+  </ul>
   {% else %}
     <p>暂时还没有文章。</p>
   {% endif %}
