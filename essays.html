@@ -1,20 +1,21 @@
 ---
 layout: default
-title: 随笔
+title: 感想
 permalink: /categories/essays/
 ---
 {% assign posts = site.categories[page.title] %}
-<section aria-labelledby="category-heading">
-  <h1 id="category-heading">随笔</h1>
-  <p class="post-meta">生活与想法</p>
+<section aria-labelledby="article-list-heading">
+  <h1 id="article-list-heading">{{ page.title | escape }}</h1>
+  <p class="post-meta">关于各种话题的完整文章。</p>
   {% if posts.size > 0 %}
-<ul class="post-list">
-  {% for post in posts %}
-    <li><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-    </li>
-  {% endfor %}
-</ul>
+  <ul class="post-list">
+    {% for post in posts %}
+      <li>
+        <time class="post-meta" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <h2><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      </li>
+    {% endfor %}
+  </ul>
   {% else %}
     <p>暂时还没有文章。</p>
   {% endif %}
